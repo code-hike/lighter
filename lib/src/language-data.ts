@@ -155,6 +155,7 @@ export const LANG_NAMES = [
   "liquid",
   "lisp",
   "lit",
+  "llvm",
   "log",
   "logo",
   "lua",
@@ -290,6 +291,7 @@ export const LANG_NAMES = [
   "vimscript",
   "vue",
   "vue-html",
+  "vue-vine",
   "vy",
   "vyper",
   "wasm",
@@ -297,6 +299,7 @@ export const LANG_NAMES = [
   "wgsl",
   "wiki",
   "wikitext",
+  "wit",
   "wl",
   "wolfram",
   "xml",
@@ -420,6 +423,7 @@ export type LanguageName =
   | "lean"
   | "less"
   | "liquid"
+  | "llvm"
   | "log"
   | "logo"
   | "lua"
@@ -519,11 +523,13 @@ export type LanguageName =
   | "viml"
   | "vue"
   | "vue-html"
+  | "vue-vine"
   | "vyper"
   | "wasm"
   | "wenyan"
   | "wgsl"
   | "wikitext"
+  | "wit"
   | "wolfram"
   | "xml"
   | "xsl"
@@ -640,6 +646,7 @@ export type ScopeName =
   | "source.lean4"
   | "source.css.less"
   | "text.html.liquid"
+  | "source.llvm"
   | "text.log"
   | "source.logo"
   | "source.lua"
@@ -739,11 +746,13 @@ export type ScopeName =
   | "source.viml"
   | "source.vue"
   | "text.html.vue-html"
+  | "source.vue-vine"
   | "source.vyper"
   | "source.wat"
   | "source.wenyan"
   | "source.wgsl"
   | "source.wikitext"
+  | "source.wit"
   | "source.wolfram"
   | "text.xml"
   | "text.xml.xsl"
@@ -906,6 +915,7 @@ export const aliasOrIdToScope: Record<LanguageAlias, ScopeName> = {
   "lean4": "source.lean4",
   "less": "source.css.less",
   "liquid": "text.html.liquid",
+  "llvm": "source.llvm",
   "log": "text.log",
   "logo": "source.logo",
   "lua": "source.lua",
@@ -1044,6 +1054,7 @@ export const aliasOrIdToScope: Record<LanguageAlias, ScopeName> = {
   "vimscript": "source.viml",
   "vue": "source.vue",
   "vue-html": "text.html.vue-html",
+  "vue-vine": "source.vue-vine",
   "vyper": "source.vyper",
   "vy": "source.vyper",
   "wasm": "source.wat",
@@ -1053,6 +1064,7 @@ export const aliasOrIdToScope: Record<LanguageAlias, ScopeName> = {
   "wikitext": "source.wikitext",
   "mediawiki": "source.wikitext",
   "wiki": "source.wikitext",
+  "wit": "source.wit",
   "wolfram": "source.wolfram",
   "wl": "source.wolfram",
   "xml": "text.xml",
@@ -1117,44 +1129,62 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
       "text.html.basic",
       "source.yaml",
       "text.csv",
-      "source.c",
-      "source.clojure",
-      "source.coffee",
-      "source.cpp",
       "source.css",
-      "source.cs",
-      "source.diff",
-      "source.dockerfile",
-      "source.elixir",
-      "source.elm",
-      "source.erlang",
-      "source.go",
-      "source.groovy",
-      "source.haskell",
+      "source.ini",
       "source.java",
-      "source.js",
-      "source.json",
-      "source.js.jsx",
-      "source.julia",
-      "source.kotlin",
-      "source.css.less",
+      "source.lua",
       "source.makefile",
-      "source.objc",
-      "source.ocaml",
       "source.perl",
-      "source.python",
       "source.r",
       "source.ruby",
-      "source.rust",
-      "source.sass",
-      "source.scala",
-      "source.css.scss",
-      "source.shell",
+      "source.php",
       "source.sql",
+      "source.asp.vb.net",
+      "text.xml",
+      "text.xml.xsl",
+      "source.batchfile",
+      "source.clojure",
+      "source.coffee",
+      "source.c",
+      "source.cpp",
+      "source.diff",
+      "source.dockerfile",
+      "text.git-commit",
+      "text.git-rebase",
+      "source.go",
+      "source.groovy",
+      "text.pug",
+      "source.js",
+      "source.json",
+      "source.json.comments",
+      "source.css.less",
+      "source.objc",
       "source.swift",
-      "source.toml",
+      "source.css.scss",
+      "source.perl.6",
+      "source.powershell",
+      "source.python",
+      "source.julia",
+      "source.regexp.python",
+      "source.rust",
+      "source.scala",
+      "source.shell",
       "source.ts",
-      "text.xml"
+      "source.tsx",
+      "source.cs",
+      "source.fsharp",
+      "source.dart",
+      "text.html.handlebars",
+      "text.html.markdown",
+      "text.log",
+      "source.erlang",
+      "source.elixir",
+      "text.tex.latex",
+      "text.bibtex",
+      "source.abap",
+      "source.rst",
+      "source.haskell",
+      "source.kotlin"
     ]
   },
   "source.asm.x86_64": {
@@ -1207,6 +1237,7 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
   "text.html.php.blade": {
     "id": "blade",
     "embeddedScopes": [
+      "text.html.derivative",
       "text.html.basic",
       "text.xml",
       "source.sql",
@@ -1380,7 +1411,9 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
   },
   "source.erlang": {
     "id": "erlang",
-    "embeddedScopes": []
+    "embeddedScopes": [
+      "text.html.markdown"
+    ]
   },
   "source.fnl": {
     "id": "fennel",
@@ -1575,9 +1608,7 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
   },
   "source.imba": {
     "id": "imba",
-    "embeddedScopes": [
-      "source.ts"
-    ]
+    "embeddedScopes": []
   },
   "source.ini": {
     "id": "ini",
@@ -1686,6 +1717,10 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
       "source.js"
     ]
   },
+  "source.llvm": {
+    "id": "llvm",
+    "embeddedScopes": []
+  },
   "text.log": {
     "id": "log",
     "embeddedScopes": []
@@ -1741,6 +1776,7 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
       "source.js",
       "source.json",
       "source.json.comments",
+      "source.json.lines",
       "source.css.less",
       "source.objc",
       "source.swift",
@@ -1764,6 +1800,8 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
       "source.elixir",
       "text.tex.latex",
       "text.bibtex",
+      "source.abap",
+      "source.rst",
       "text.html.derivative"
     ]
   },
@@ -1773,7 +1811,7 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
       "source.css",
       "source.css.less",
       "source.css.scss",
-      "source.js"
+      "source.ts"
     ]
   },
   "source.matlab": {
@@ -2285,7 +2323,6 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
   "source.vue": {
     "id": "vue",
     "embeddedScopes": [
-      "text.html.basic",
       "text.html.markdown",
       "text.pug",
       "source.stylus",
@@ -2304,12 +2341,25 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
       "source.yaml",
       "source.toml",
       "source.graphql",
-      "text.html.derivative"
+      "text.html.derivative",
+      "text.html.basic"
     ]
   },
   "text.html.vue-html": {
     "id": "vue-html",
     "embeddedScopes": [
+      "source.vue",
+      "source.js"
+    ]
+  },
+  "source.vue-vine": {
+    "id": "vue-vine",
+    "embeddedScopes": [
+      "source.css",
+      "source.css.scss",
+      "source.css.less",
+      "source.stylus",
+      "source.css.postcss",
       "source.vue",
       "source.js"
     ]
@@ -2383,6 +2433,10 @@ export const scopeToLanguageData: Record<ScopeName, LanguageData> = {
       "text.bibtex",
       "source.json"
     ]
+  },
+  "source.wit": {
+    "id": "wit",
+    "embeddedScopes": []
   },
   "source.wolfram": {
     "id": "wolfram",
