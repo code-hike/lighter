@@ -220,6 +220,8 @@ export async function importGrammar(langId: string): Promise<any> {
       return import("tm-grammars/grammars/less.json");
     case "liquid":
       return import("tm-grammars/grammars/liquid.json");
+    case "llvm":
+      return import("tm-grammars/grammars/llvm.json");
     case "log":
       return import("tm-grammars/grammars/log.json");
     case "logo":
@@ -418,6 +420,8 @@ export async function importGrammar(langId: string): Promise<any> {
       return import("tm-grammars/grammars/vue.json");
     case "vue-html":
       return import("tm-grammars/grammars/vue-html.json");
+    case "vue-vine":
+      return import("tm-grammars/grammars/vue-vine.json");
     case "vyper":
       return import("tm-grammars/grammars/vyper.json");
     case "wasm":
@@ -428,6 +432,8 @@ export async function importGrammar(langId: string): Promise<any> {
       return import("tm-grammars/grammars/wgsl.json");
     case "wikitext":
       return import("tm-grammars/grammars/wikitext.json");
+    case "wit":
+      return import("tm-grammars/grammars/wit.json");
     case "wolfram":
       return import("tm-grammars/grammars/wolfram.json");
     case "xml":
